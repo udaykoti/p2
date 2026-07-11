@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "buildCommand": "cd hdi-frontend && npm run build",
+  "devCommand": "cd hdi-frontend && npm run dev",
+  "installCommand": "cd hdi-frontend && npm install",
+  "framework": "nextjs",
+  "regions": ["iad1"],
+  "env": {
+    "NEXT_PUBLIC_API_URL": "@next-public-api-url"
+  }
+}
