@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+{% block title %}Predict HDI - HDI Predictor{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Predict HDI Score</h1>
+        <p>Enter the four socio-economic indicators below to get an instant HDI prediction.</p>
+    </div>
+</section>
+
+<section class="predict-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                {% if error %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <strong>Error:</strong> {{ error }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endif %}
+
+                <div class="predict-card">
+                    <form id="predictForm" method="POST" action="/predict" novalidate>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="life_expectancy" class="form-label">
+                                        Life Expectancy at Birth
+                                        <span class="label-hint">(years)</span>
+                                    </label>
+                                    <input type="number" class="form-control form-input" id="life_expectancy"
+                                           name="life_expectancy" step="0.1" min="20" max="90"
+                                           placeholder="e.g., 72.5"
+                                           value="{{ life_expectancy if life_expectancy else '' }}" required>
+                                    <div class="range-hint">Range: 20 &ndash; 90 years</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="expected_schooling" class="form-label">
+                                        Expected Years of Schooling
+                                        <span class="label-hint">(years)</span>
+                                    </label>
+                                    <input type="number" class="form-control form-input" id="expected_schooling"
+                                           name="expected_schooling" step="0.1" min="0" max="25"
+                                           placeholder="e.g., 13.2"
+                                           value="{{ expected_schooling if expected_schooling else '' }}" required>
+                                    <div class="range-hint">Range: 0 &ndash; 25 years</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="mean_schooling" class="form-label">
+                                        Mean Years of Schooling
+                                        <span class="label-hint">(years)</span>
+                                    </label>
+                                    <input type="number" class="form-control form-input" id="mean_schooling"
+                                           name="mean_schooling" step="0.1" min="0" max="20"
+                                           placeholder="e.g., 9.5"
+                                           value="{{ mean_schooling if mean_schooling else '' }}" required>
+                                    <div class="range-hint">Range: 0 &ndash; 20 years</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="gni_per_capita" class="form-label">
+                                        GNI Per Capita
+                                        <span class="label-hint">(PPP $)</span>
+                                    </label>
+                                    <input type="number" class="form-control form-input" id="gni_per_capita"
+                                           name="gni_per_capita" step="1" min="100" max="200000"
+                                           placeholder="e.g., 12500"
+                                           value="{{ gni_per_capita if gni_per_capita else '' }}" required>
+                                    <div class="range-hint">Range: 100 &ndash; 200,000 PPP $</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg px-5 py-3" id="submitBtn">
+                                <span id="btnText">Predict HDI Score</span>
+                                <span id="btnSpinner" class="d-none">
+                                    <span class="spinner-border spinner-border-sm me-2"></span>Predicting...
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="input-guide mt-4">
+                    <h5>Sample Inputs</h5>
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-3">
+                            <div class="sample-card" onclick="fillSample(83.2, 16.3, 12.6, 55805)">
+                                <strong>Norway</strong>
+                                <small>HDI: 0.961</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="sample-card" onclick="fillSample(73.1, 14.5, 10.7, 14131)">
+                                <strong>China</strong>
+                                <small>HDI: 0.788</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="sample-card" onclick="fillSample(69.7, 12.2, 6.5, 6163)">
+                                <strong>India</strong>
+                                <small>HDI: 0.633</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="sample-card" onclick="fillSample(61.6, 9.2, 3.6, 1196)">
+                                <strong>Niger</strong>
+                                <small>HDI: 0.394</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

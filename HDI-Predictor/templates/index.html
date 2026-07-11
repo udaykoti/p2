@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% block title %}HDI Predictor - Home{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-75">
+            <div class="col-lg-7">
+                <span class="hero-badge">Machine Learning Powered</span>
+                <h1 class="hero-title">Predict Human Development Index</h1>
+                <p class="hero-subtitle">Enter key socio-economic indicators and get an instant HDI prediction powered by a machine learning model trained on real UNDP data spanning 191 countries.</p>
+                <div class="hero-buttons">
+                    <a href="/predict" class="btn btn-primary btn-lg px-5 py-3 me-3">Start Predicting</a>
+                    <a href="/about" class="btn btn-outline-light btn-lg px-4 py-3">Learn More</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">191</span>
+                        <span class="stat-label">Countries</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">3,216</span>
+                        <span class="stat-label">Data Points</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">Accuracy (R&#178;)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block">
+                <div class="hero-visual">
+                    <div class="visual-card c1">
+                        <span class="visual-emoji">&#127979;</span>
+                        <span>Education</span>
+                    </div>
+                    <div class="visual-card c2">
+                        <span class="visual-emoji">&#128154;</span>
+                        <span>Health</span>
+                    </div>
+                    <div class="visual-card c3">
+                        <span class="visual-emoji">&#128176;</span>
+                        <span>Income</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Three simple steps to get your HDI prediction</p>
+        <div class="row g-4 mt-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">&#128221;</div>
+                    <h4>Enter Data</h4>
+                    <p>Input four key socio-economic indicators: life expectancy, expected and mean years of schooling, and GNI per capita.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">&#129302;</div>
+                    <h4>ML Prediction</h4>
+                    <p>Our Linear Regression model, trained on real UNDP data from 191 countries, instantly computes the predicted HDI score.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">&#128200;</div>
+                    <h4>Get Results</h4>
+                    <p>Receive your HDI score, development category classification, and detailed interpretation of the results.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="info-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="info-card">
+                    <h3>What is HDI?</h3>
+                    <p>The Human Development Index is a composite statistic developed by the United Nations Development Programme. It measures average achievement in key dimensions of human development:</p>
+                    <ul class="info-list">
+                        <li><strong>Health:</strong> Life expectancy at birth</li>
+                        <li><strong>Education:</strong> Mean and expected years of schooling</li>
+                        <li><strong>Standard of Living:</strong> Gross National Income per capita</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="info-card">
+                    <h3>HDI Classifications</h3>
+                    <div class="classification-list">
+                        <div class="classification-item" style="border-left-color: #1b5e20;">
+                            <span class="class-badge" style="background: #1b5e20;">Very High</span>
+                            <span>HDI &ge; 0.800</span>
+                        </div>
+                        <div class="classification-item" style="border-left-color: #2e7d32;">
+                            <span class="class-badge" style="background: #2e7d32;">High</span>
+                            <span>0.700 &ndash; 0.799</span>
+                        </div>
+                        <div class="classification-item" style="border-left-color: #f57f17;">
+                            <span class="class-badge" style="background: #f57f17;">Medium</span>
+                            <span>0.550 &ndash; 0.699</span>
+                        </div>
+                        <div class="classification-item" style="border-left-color: #b71c1c;">
+                            <span class="class-badge" style="background: #b71c1c;">Low</span>
+                            <span>HDI &lt; 0.550</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container text-center">
+        <h2>Ready to Predict?</h2>
+        <p>Enter your data and see the predicted HDI score in seconds.</p>
+        <a href="/predict" class="btn btn-primary btn-lg px-5 py-3">Go to Predictor</a>
+    </div>
+</section>
+{% endblock %}

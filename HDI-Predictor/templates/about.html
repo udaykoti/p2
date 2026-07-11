@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% block title %}About - HDI Predictor{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>About This Project</h1>
+        <p>Learn about the HDI Predictor and the technology behind it</p>
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="about-card">
+                    <h2>Project Overview</h2>
+                    <p>The Human Development Index (HDI) Predictor is an end-to-end machine learning web application that predicts a country's HDI score based on four key socio-economic indicators. The project demonstrates the complete lifecycle of a data science application, from data collection and model training to web deployment.</p>
+
+                    <h3>Dataset</h3>
+                    <p>The model is trained on the official <strong>United Nations Development Programme (UNDP) Human Development Report</strong> dataset, containing HDI data for <strong>191 countries</strong> spanning from 1990 to 2021. The training dataset includes <strong>3,216 data points</strong> extracted from 17 years of records (2005&ndash;2021).</p>
+
+                    <h3>Features Used</h3>
+                    <div class="feature-table">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Dimension</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Life Expectancy at Birth</td>
+                                    <td>Health</td>
+                                    <td>Average years a newborn is expected to live</td>
+                                </tr>
+                                <tr>
+                                    <td>Expected Years of Schooling</td>
+                                    <td>Education</td>
+                                    <td>Years of schooling a child can expect to receive</td>
+                                </tr>
+                                <tr>
+                                    <td>Mean Years of Schooling</td>
+                                    <td>Education</td>
+                                    <td>Average years of education received by adults (25+)</td>
+                                </tr>
+                                <tr>
+                                    <td>GNI Per Capita (PPP $)</td>
+                                    <td>Standard of Living</td>
+                                    <td>Gross National Income per capita in purchasing power parity dollars</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Model Performance</h3>
+                    <div class="metric-grid">
+                        <div class="metric-card">
+                            <div class="metric-value">0.980</div>
+                            <div class="metric-label">R&#178; Score</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">0.0167</div>
+                            <div class="metric-label">Mean Absolute Error</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">0.0219</div>
+                            <div class="metric-label">Root Mean Squared Error</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">0.0005</div>
+                            <div class="metric-label">Mean Squared Error</div>
+                        </div>
+                    </div>
+
+                    <h3>Technology Stack</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Python 3.12</span>
+                        <span class="tech-badge">Flask</span>
+                        <span class="tech-badge">Scikit-learn</span>
+                        <span class="tech-badge">Pandas</span>
+                        <span class="tech-badge">NumPy</span>
+                        <span class="tech-badge">Bootstrap 5</span>
+                        <span class="tech-badge">HTML5 / CSS3</span>
+                        <span class="tech-badge">JavaScript</span>
+                        <span class="tech-badge">Pickle</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="about-sidebar">
+                    <div class="sidebar-card">
+                        <h4>HDI Classifications</h4>
+                        <div class="classification-list">
+                            <div class="classification-item" style="border-left-color: #1b5e20;">
+                                <span class="class-badge" style="background: #1b5e20;">Very High</span>
+                                <span>HDI &ge; 0.800</span>
+                            </div>
+                            <div class="classification-item" style="border-left-color: #2e7d32;">
+                                <span class="class-badge" style="background: #2e7d32;">High</span>
+                                <span>0.700 &ndash; 0.799</span>
+                            </div>
+                            <div class="classification-item" style="border-left-color: #f57f17;">
+                                <span class="class-badge" style="background: #f57f17;">Medium</span>
+                                <span>0.550 &ndash; 0.699</span>
+                            </div>
+                            <div class="classification-item" style="border-left-color: #b71c1c;">
+                                <span class="class-badge" style="background: #b71c1c;">Low</span>
+                                <span>HDI &lt; 0.550</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h4>Data Source</h4>
+                        <p>UNDP Human Development Report 2021/2022</p>
+                        <p>Source: <a href="https://hdr.undp.org" target="_blank" rel="noopener">hdr.undp.org</a></p>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h4>Contact</h4>
+                        <p>For questions, feedback, or contributions, please reach out via email or open an issue on the project's GitHub repository.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
